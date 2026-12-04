@@ -153,11 +153,15 @@ docker run --rm  --mount type=bind,source=LOCATION_ON_YOUR_MACHINE,target=/home/
 #auto face/head segmentation
 docker run --rm  --mount type=bind,source=LOCATION_ON_YOUR_MACHINE,target=/home/data  fetalsvrtk/svrtk:general_auto_amd sh -c ' bash /home/auto-proc-svrtk/scripts/auto-face-segmentation-fetal.sh /home/data/your_folder_with_head_svr_t2_files  /home/data/output_folder_for_segmentations ; '
 
+#auto internal uterus segmentation for 3D whole uterus recons (fetus, amniotic fluid, placenta)
+docker run --rm  --mount type=bind,source=LOCATION_ON_YOUR_MACHINE,target=/home/data  fetalsvrtk/svrtk:general_auto_amd sh -c ' bash /home/auto-proc-svrtk/scripts/auto-uterus-internal-segmentation-t2-recons.sh /home/data/your_folder_with_t2_uterus_files  /home/data/output_folder_for_segmentations ; '
+
+
 ```
 
 
 
-**AUTOMATED BTFE / ... SEGMENTATION:**
+**AUTOMATED RAW STACK SSTSE / BTFE .. SEGMENTATION:**
 
 *Input data requirements:*
 - sufficient SNR and image quality
@@ -174,6 +178,10 @@ docker pull fetalsvrtk/svrtk:general_auto_amd
 
 #auto internal uterus segmentation for BTFE stacks (fetus, cord, amniotic fluid, placenta)
 docker run --rm  --mount type=bind,source=LOCATION_ON_YOUR_MACHINE,target=/home/data  fetalsvrtk/svrtk:general_auto_amd sh -c ' bash /home/auto-proc-svrtk/scripts/auto-uterus-internal-segmentation-btfe.sh /home/data/your_folder_with_btfe_uterus_files  /home/data/output_folder_for_segmentations ; '
+
+#auto internal uterus segmentation for SSTSE stacks (fetus, amniotic fluid, placenta)
+docker run --rm  --mount type=bind,source=LOCATION_ON_YOUR_MACHINE,target=/home/data  fetalsvrtk/svrtk:general_auto_amd sh -c ' bash /home/auto-proc-svrtk/scripts/auto-uterus-internal-segmentation-t2-stacks.sh /home/data/your_folder_with_t2_uterus_files  /home/data/output_folder_for_segmentations ; '
+
 
 
 ```
